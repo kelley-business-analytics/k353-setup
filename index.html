@@ -50,6 +50,8 @@ main p,main li{max-width:68ch}
 .cmd.say{background:var(--card);color:var(--ink);border-color:var(--sayline)}
 .cmd pre{margin:0;padding:13px 92px 13px 16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd.say pre{font-family:inherit;font-size:16px}
+.key{margin:0 0 18px}.key h2{font-size:18px;margin:0 0 8px}.key>p{margin:8px 0 0}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.keys .cmd{margin:0;padding:12px 16px}.keys p{margin:0;font-size:15.5px;line-height:1.5}.keys strong{display:block}
 .cmd button{position:absolute;top:8px;right:8px;font:600 13px/1 -apple-system,"Segoe UI",sans-serif;padding:8px 12px;border-radius:6px;border:1px solid #6b737c;background:#333a42;color:#fff;cursor:pointer;min-width:70px}
 .cmd button:hover{background:#465059}
 .lab{font-size:14px;font-weight:650;margin:16px 0 4px;color:var(--ink2)}
@@ -83,7 +85,7 @@ html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .k{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
 .when{margin:0 0 22px;font-weight:600}
 .part .k{margin-bottom:2px}
-@media (max-width:700px){.mods{grid-template-columns:1fr}.mods a{padding:12px 14px}}
+@media (max-width:700px){.mods,.keys{grid-template-columns:1fr}.mods a{padding:12px 14px}}
 .write textarea{display:block;width:100%;box-sizing:border-box;margin:0;padding:13px 92px 13px 16px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical;overflow:hidden}
 .write textarea:focus{outline:2px solid var(--focus);outline-offset:-2px}
 .write .reset{top:48px}
@@ -123,9 +125,12 @@ details.qa .a p{margin:0 0 6px}
 
 <h1>Set up K353_codex, your course agent</h1>
 <p class="lead">K353_codex is an AI agent for this course. It runs on your laptop and works with your course files. Nobody hands it to you: you describe the agent you want in plain English, Codex builds it, and you check it. You will use this skill again, for agents in other courses and at work. Once it is built, you open the terminal, type <code>K353_codex</code>, and say what you want.</p>
+<section class="key" aria-label="Two kinds of boxes"><h2>This page has two kinds of boxes</h2>
+<div class="keys"><div class="cmd"><p><strong>Gray border: the terminal</strong>Commands for the general terminal, before you start Codex or your agent.</p></div><div class="cmd say"><p><strong>Red border: the agent session</strong>What you say to Codex or your agent, after you start it.</p></div></div>
+<p>For both kinds: <strong>Click Copy</strong>, <strong>paste</strong>, and <strong>press Enter</strong>.</p></section>
 <ol class="mods" aria-label="The three parts"><li><a href="#part-1"><span class="k">Part 1</span><strong>Set up your computer</strong><span class="s">Modules 1 and 2 · before class</span></a></li><li><a href="#part-2"><span class="k">Part 2</span><strong>Create your agent</strong><span class="s">Modules 3 to 5 · before class</span></a></li><li><a href="#part-3"><span class="k">Part 3</span><strong>Test your agent</strong><span class="s">Modules 6 and 7</span></a></li></ol>
 <p class="when">Do Parts 1 and 2 before class on Monday, February 15. Together they take about 40 minutes.</p>
-<div class="need"><h2>Before you start</h2><ul><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li>Your own Mac or Windows laptop, with R installed.</li><li>Your IU login, and your phone for the sign-in.</li><li>No credit card. Everything here is free. If a page asks for a card, you are in the wrong place.</li><li>Do every numbered step, in order. A line under a step that starts with <em>If</em> is only for some laptops: do it only when that happens.</li><li>Boxes with a gray border are commands for the terminal. Boxes with a red border are for Codex or your agent, once it is open. <strong>Click Copy</strong>, <strong>paste</strong>, and <strong>press Enter</strong>. The large box in module 3 is yours to edit.</li><li>Stuck? See <a href="#help">Questions and fixes</a> at the end of this page.</li></ul></div>
+<div class="need"><h2>Before you start</h2><ul><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li>Your own Mac or Windows laptop, with R installed.</li><li>Your IU login, and your phone for the sign-in.</li><li>No credit card. Everything here is free. If a page asks for a card, you are in the wrong place.</li><li>Do every numbered step, in order. A line under a step that starts with <em>If</em> is only for some laptops: do it only when that happens.</li><li>Stuck? See <a href="#help">Questions and fixes</a> at the end of this page.</li></ul></div>
 <section class="part" id="part-1" data-part="Part 1. Set up your computer"><span class="k">Part 1 · Modules 1 and 2</span><h2>Set up your computer</h2><p>Make the course folder on your Desktop and install Codex, the program behind your agent.</p></section>
 <section class="step" data-title="Make the folder K353"><ol>
 <li class="mac">Open the terminal: press <strong>Cmd + Space</strong>, type <code>Terminal</code>, and press Return.</li>
