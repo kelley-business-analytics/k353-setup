@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test the course agent</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--soft:#f0efec;--line:#dddbd5;--ink:#191919;--ink2:#5c5c5c;--accent:#900;--link:#8a0000;--focus:#257de0;--ok:#1d5c2a;--okbg:#e3f0e5;--warnbg:#fff4cc;--term:#1f2328;--termink:#f0f0f0;--termdim:#a9b1ba;--sayline:#900;--termline:#8c959f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101010;--card:#232527;--soft:#313338;--line:#4b4e54;--sayline:#ff8a8a;--termline:#8b949e;--ink:#efefef;--ink2:#b0b0b0;--accent:#8f1d21;--link:#ff9d9d;--focus:#6cb0ff;--ok:#a6e0b1;--okbg:#1f3524;--warnbg:#3a3216;--term:#0b0d10}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+code,pre,.term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:20}
+.draft{background:#f2a600;color:#191919;text-align:center;padding:6px 12px;font-weight:600;font-size:14px}
+header.top{position:sticky;top:0;z-index:10;background:var(--accent);color:#fff}
+header.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+header.top .name{font-weight:650}
+header.top .count{font-size:14px}
+.os{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px}
+.os div{display:flex;border:1px solid #fff;border-radius:8px;overflow:hidden}
+.os button{font:inherit;font-weight:650;padding:7px 16px;border:0;background:transparent;color:#fff;cursor:pointer}
+.os button[aria-pressed=true]{background:#fff;color:#7a0000}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px}
+nav{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:15px}
+nav h2{font-size:14px;margin:18px 0 4px;color:var(--ink2);font-weight:600}
+nav h2:first-child{margin-top:0}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:flex;gap:9px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav .n{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid var(--ink2);font-size:12px;display:grid;place-items:center;font-weight:650}
+nav .done .n{background:var(--ok);border-color:var(--ok);color:var(--card)}
+h1{font-size:34px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:19px;margin:0 0 20px;max-width:62ch}
+main p,main li{max-width:68ch}
+.need{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.need h2{font-size:18px;margin:0 0 6px}.need ul{margin:0;padding-left:20px}
+.part{margin:52px 0 16px}
+.part h2{font-size:26px;margin:0 0 4px;line-height:1.25}.part p{margin:0;color:var(--ink2)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 18px}
+.step h3{font-size:21px;margin:0 0 10px;line-height:1.3;display:flex;gap:12px;align-items:baseline}
+.step h3 .n{color:var(--link);font-variant-numeric:tabular-nums}
+.step ol{padding-left:24px;margin:8px 0}.step li{margin:8px 0}
+.cmd{position:relative;margin:10px 0;background:var(--term);color:var(--termink);border:2px solid var(--termline);border-radius:8px}
+.cmd.say{background:var(--card);color:var(--ink);border-color:var(--sayline)}
+.cmd pre{margin:0;padding:13px 92px 13px 16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd.say pre{font-family:inherit;font-size:16px}
+.key{margin:0 0 18px}.key h2{font-size:18px;margin:0 0 8px}.key>p{margin:8px 0 0}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.keys .cmd{margin:0;padding:12px 16px}.keys p{margin:0;font-size:15.5px;line-height:1.5}.keys strong{display:block}
+.cmd button{position:absolute;top:8px;right:8px;font:600 13px/1 -apple-system,"Segoe UI",sans-serif;padding:8px 12px;border-radius:6px;border:1px solid #6b737c;background:#333a42;color:#fff;cursor:pointer;min-width:70px}
+.cmd button:hover{background:#465059}
+.lab{font-size:14px;font-weight:650;margin:16px 0 4px;color:var(--ink2)}
+.term{background:var(--soft);color:var(--ink);border:1px dashed var(--ink2);border-radius:8px;padding:13px 16px;margin:4px 0 12px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.term i{font-style:normal;color:var(--ink2)}.term b{color:var(--link);font-weight:700}
+.note{background:var(--warnbg);border-radius:8px;padding:12px 16px;margin:14px 0}
+.note p{margin:0}.note p+p{margin-top:6px}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+details dl{margin:10px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;max-width:68ch}
+.tick{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-weight:600;cursor:pointer;background:var(--soft);border-radius:8px;padding:9px 16px 9px 12px}
+.tick input{width:20px;height:20px;margin:0;accent-color:#1d5c2a}
+.tick:has(input:checked){background:var(--okbg);color:var(--ok)}
+table{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:7px 14px;text-align:left}th{background:var(--soft)}
+.addr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.addr input{font:inherit;padding:8px 12px;border:1px solid var(--ink2);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.wrap{display:block;padding-top:20px}nav{display:none}h1{font-size:28px}.step{padding:18px 16px}.os{margin-left:0}html{scroll-padding-top:110px}}
+@media print{header.top,nav,.tick,.cmd button,.draft{display:none}.wrap{display:block}.step{break-inside:avoid}}
+.kind{font-size:13px;font-weight:650;color:var(--ink2);margin:10px 0 -6px}
+.auto td:first-child{font-weight:650}
+@media (max-width:520px){th,td{padding:6px 7px;font-size:15px}.step ol,.step ul{padding-left:20px}}
+@media (min-width:700px){.auto td:first-child{white-space:nowrap}}
+.mods{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mods a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.mods a:hover{border-color:var(--sayline)}
+.mods strong{display:block;font-size:18px;line-height:1.3;margin:2px 0 4px}
+.mods .s{display:block;font-size:14px;color:var(--ink2)}
+.k{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
+.when{margin:0 0 22px;font-weight:600}
+.part .k{margin-bottom:2px}
+@media (max-width:700px){.mods,.keys{grid-template-columns:1fr}.mods a{padding:12px 14px}}
+.scroll{max-height:196px;overflow-y:scroll;border:1px solid var(--line);border-radius:8px;padding:4px 14px 8px 2px;margin:8px 0 12px}
+.sl{font-size:15px;color:var(--ink2);font-weight:600}
+.tall pre{max-height:212px;overflow-y:scroll;padding-right:104px}.cmd.tall button{right:20px}
+.scroll::-webkit-scrollbar,.tall pre::-webkit-scrollbar{width:11px}
+.scroll::-webkit-scrollbar-track,.tall pre::-webkit-scrollbar-track{background:var(--soft);border-radius:8px}
+.scroll::-webkit-scrollbar-thumb,.tall pre::-webkit-scrollbar-thumb{background:var(--termline);border-radius:8px;border:2px solid var(--soft)}
+@media print{.scroll,.tall pre{max-height:none;overflow:visible}}
+.pages{display:flex;gap:4px;font-size:15px}.pages a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px}.pages a:hover{background:rgba(255,255,255,.14)}.pages a[aria-current]{background:rgba(255,255,255,.2);font-weight:650}
+.next{display:inline-block;margin:6px 0 0;background:var(--accent);color:#fff;font-weight:650;text-decoration:none;border-radius:8px;padding:12px 20px}.next:hover{text-decoration:underline}
+.faq h3.qg{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link);margin:26px 0 2px}
+.faq h3.qg:first-child{margin-top:0}
+details.qa{border:0;border-top:1px solid var(--line);margin:0;padding:0}
+.faq h3.qg+details.qa{border-top:0}
+details.qa summary{list-style:none;display:flex;gap:10px;align-items:baseline;padding:11px 0;font-weight:600}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"+";flex:0 0 1em;color:var(--link);font-weight:700;font-size:1.15em;line-height:1}
+details.qa[open] summary::before{content:"\2212"}
+details.qa summary:hover{color:var(--link)}
+details.qa .a{padding:0 0 14px calc(1em + 10px)}
+details.qa .a p{margin:0 0 6px}
+.step li ul{margin:6px 0 2px;padding-left:20px;list-style:disc}
+.step li li{margin:4px 0}
+.step>p{margin:8px 0}
+.step li>p.then{margin:10px 0 0}
+.step ul.checks{list-style:none;padding-left:2px}
+.step ul.checks li::before{content:"\2713\00a0\00a0";color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the modules</a>
+<div class="draft" id="draft">Draft of December 21, 2026, 1:21 PM, for the instructor's review. Not yet for students.</div>
+<header class="top"><div class="in">
+  <span class="name">Test the course agent</span>
+  <div class="pages" role="navigation" aria-label="The two pages"><a href="index.html">1. Set up</a><a href="test.html" aria-current="page">2. Test</a></div>
+  <span class="count" id="count" aria-live="polite"></span>
+  <div class="os" role="group" aria-label="Choose your computer"><span>My computer:</span><div><button type="button" data-set="mac" aria-pressed="false">Mac</button><button type="button" data-set="win" aria-pressed="false">Windows</button></div></div>
+</div></header>
+
+<div class="wrap">
+<nav aria-label="Modules" id="nav"></nav>
+<main id="main" data-first="5">
+
+<h1>Test the course agent</h1>
+<p class="lead">Your agent builds a small web page, puts it online, and changes it. You only talk to the agent.</p>
+<div class="need"><h2>Before you start</h2><ul><li>Finish <a href="index.html">the set-up page</a> first, modules 1 to 4.</li><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li>Open a new terminal, type <code>K353_codex</code>, and press Enter.</li><li>The red boxes are what you say to your agent: <strong>click Copy</strong>, <strong>paste</strong>, and <strong>press Enter</strong>.</li><li>Stuck? See <a href="#help">Questions and fixes</a> at the end.</li></ul></div>
+<section id="part-3" data-part="Part 3. Test your agent" class="part" hidden></section>
+<section class="step" data-title="Build your first web page">
+<p>Use the window where your agent is open. If it is closed, open a new terminal and type <code>K353_codex</code>.</p>
+<ol>
+<li>Say this to your agent:<div class="say" data-cmd="Build my first web page in HTML, named index.html, in a folder named my-first-page: a stay price calculator for Hudson Stays, a short-term rental company. The visitor types the nightly rate in dollars and the number of nights, and the page shows the total price after the discount. Fewer than 7 nights: no discount. 7 nights or more, but fewer than 28: 10% off. 28 nights or more: 25% off. The page calculates the price by itself, without a server."></div><ul><li>If your agent says that my-first-page already exists, tell it to replace it.</li></ul></li>
+<li>In your K353 folder, open <code>my-first-page</code> and double-click <code>index.html</code>.<ul><li class="win">Windows may show the file as <code>index</code>, without <code>.html</code>.</li><li>If there is no such file, or the page shows an error, say this to your agent:<div class="say" data-cmd="my-first-page does not work. Build it again as one HTML file named index.html that calculates by itself when I double-click it, without a server. Delete the other files in that folder."></div></li></ul></li>
+<li><strong>Check the numbers.</strong> The agent can be wrong, and you are responsible for them. Type 100 dollars a night, then each number of nights below:<table><tr><th scope="row">Nights</th><td>6</td><td>7</td><td>27</td><td>28</td></tr><tr><th scope="row">Total</th><td>$600</td><td>$630</td><td>$2,430</td><td>$2,100</td></tr></table><ul><li>If a total is different or missing, tell your agent what the page shows and what the total should be. Then reload the page and check again.</li></ul></li>
+<li>Ask your agent to change the page. Then reload the page to see the change.<div class="say" data-cmd="Add a small table under the calculator on my-first-page. It shows the total price for 6, 7, 27, and 28 nights at the nightly rate the visitor typed. Change nothing else."></div></li>
+</ol>
+</section>
+<section class="step" data-title="Launch it and make changes">
+<p>So far, your page is only on your laptop. To launch it means to publish it: your agent puts it online with GitHub, so that other people can open it and use it.</p>
+<p>Use the window where your agent is open. If it is closed, open a new terminal and type <code>K353_codex</code>.</p>
+<ol>
+<li>Say this to your agent. Then open the address that it gives you, for example on your phone.<div class="say" data-cmd="Put my-first-page online as a public GitHub Pages site. Use the gh tool, not git. Then give me its address."></div><ul><li>If the agent asks whether it may make the files public, answer <code>yes</code>. Anyone can open a public page.</li><li>If your agent says that my-first-page already exists on GitHub, tell it to use that one and replace its files.</li><li>If the agent refuses, see <a href="#q-refused">My agent refuses a GitHub task</a>.</li><li>If the page shows 404, wait 10 minutes and reload it. If it still does, see <a href="#q-404">My page shows &ldquo;404&rdquo;</a>.</li></ul></li>
+<li>Ask your agent to change the page. Then reload the page on your laptop and check that the new line is there.<div class="say" data-cmd="Add a line under the title of my-first-page: Prices are in US dollars, before taxes. Change nothing else."></div></li>
+<li>Ask your agent to publish the change. Then reload your page online: the new line can take a few minutes.<div class="say" data-cmd="Update my-first-page online."></div><ul><li>If the agent asks whether it may publish the change, answer <code>yes</code>.</li></ul></li>
+</ol>
+<p>This is how you update any page later: change it with your agent, check it on your laptop, then ask your agent to update it online.</p>
+</section>
+<section class="part" id="help"><h2>Questions and fixes</h2><p>Click a question to see the steps. For problems with the set-up, see <a href="index.html#help">the set-up page</a>.</p></section><section class="step faq">
+<details class="qa" id="q-start"><summary><code>K353_codex</code> does not start.</summary><div class="a"><p>Close every terminal window, open a new one, and type <code>K353_codex</code> again. If it still does not start, follow <a href="index.html#q-notfound">these steps on the set-up page</a>.</p></div></details>
+<details class="qa" id="q-window"><summary>I pasted something in the wrong window.</summary><div class="a"><ul><li>If you pasted a gray box into Codex or your agent, press <code>Esc</code>, type <code>/quit</code>, and press Enter. Then paste it again.</li><li>If you pasted a red box into the terminal, press <strong>Ctrl + C</strong>. Start your agent: type <code>K353_codex</code>. Then paste it again.</li></ul></div></details>
+<details class="qa" id="q-404"><summary>My page shows &ldquo;404&rdquo;.</summary><div class="a"><p>A new page can take 10 minutes to appear. Wait 10 minutes, then reload it. If it still shows 404, say this to your agent:</p><div class="say" data-cmd="My page shows 404. Find out why and fix it."></div></div></details>
+<details class="qa" id="q-refused"><summary>My agent refuses a GitHub task.</summary><div class="a"><p>Tasks that put files online are checked with extra care.</p><ol>
+<li>Read why it refused, and decide whether you still want the task done.</li>
+<li>To go ahead, say this to your agent:<div class="say" data-cmd="Yes, I want this done. Ask for my approval and run it."></div></li>
+<li>Read the request it shows you, then choose <strong>Yes</strong>.</li>
+</ol></div></details>
+<details class="qa" id="q-github"><summary>My GitHub check does not show my username, or <code>'repo'</code> is missing.</summary><div class="a"><ol>
+<li>Open a new terminal and start your agent:<div data-cmd="K353_codex"></div></li>
+<li>In your browser, open <a href="https://github.com" target="_blank" rel="noopener">github.com</a> and sign in with your own GitHub account.</li>
+<li>Say this to your agent:<div class="say" data-cmd="Sign this computer in to GitHub again with gh, with the repo permission. If it is signed in to another GitHub account, sign that account out first. Run the sign-in with permission to save it outside the K353 folder. Do not use my browser yourself: show me the link and the code, then wait until I tell you that I approved."></div><ul><li>If your agent asks for your permission, read the request, then choose <strong>Yes</strong>.</li></ul></li>
+<li>Open the link, type the code, and click <strong>Continue</strong>. Check that the page shows your username, then click <strong>Authorize github</strong>. Tell your agent:<div class="say" data-cmd="I approved it."></div></li>
+<li>Ask your agent to check the connection again:<div class="say" data-cmd="Check my GitHub connection with gh auth status. Show me what it printed, then tell me which GitHub account I am signed in to and whether you can create repositories with it."></div><ul><li>It should say <strong>Logged in</strong> with your username, and <strong>Token scopes</strong> should include <code>'repo'</code>.</li></ul></li>
+</ol><div class="note"><p>If the check still fails, restart your laptop and do these steps once more. You can do module 5 in the meantime: only module 6 needs GitHub.</p></div></div></details>
+<details class="qa" id="q-else"><summary>Something else went wrong.</summary><div class="a"><ol>
+<li>Copy the whole message from the terminal.</li>
+<li>Paste it to your agent or to Codex, and add:<div class="say" data-cmd="What does this message mean, and what should I do?"></div><ul><li>If neither one opens, ask at <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>, signed in with your IU account.</li><li>If the fix does not work, say what happened and ask for another one.</li></ul></li>
+</ol><div class="note"><p>If your agent still does not work, start over: see <a href="index.html#q-remove">How do I remove my agent and start over?</a></p></div></div></details>
+</section>
+<span class="sr" id="say" aria-live="polite"></span>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,$=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+  var mem={};function load(k){try{return localStorage.getItem('k353codex-'+k)}catch(e){return mem[k]}}
+  function save(k,v){mem[k]=v;try{localStorage.setItem('k353codex-'+k,v)}catch(e){}}
+  // Mac or Windows
+  function setOs(os,keep){root.setAttribute('data-os',os);$('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===os))});if(keep)save('os',os)}
+  var q=(location.search.match(/os=(mac|win)/)||[])[1];
+  setOs(q||load('os')||(/Win/.test(navigator.userAgent)?'win':'mac'),false);
+  $('[data-set]').forEach(function(b){b.addEventListener('click',function(){setOs(b.dataset.set,true)})});
+  // Command boxes
+  $('[data-cmd]').forEach(function(d){
+    var t=d.getAttribute('data-cmd');d.classList.add('cmd');
+    var p=document.createElement('pre');p.textContent=t;var b=document.createElement('button');b.type='button';b.textContent='Copy';
+    b.setAttribute('aria-label','Copy: '+t.slice(0,60));if(d.classList.contains('tall'))p.tabIndex=0;d.appendChild(p);d.appendChild(b);
+    b.addEventListener('click',function(){
+      function ok(){b.textContent='Copied';document.getElementById('say').textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+      function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();if(r)ok();else{getSelection().selectAllChildren(p);b.textContent='Select'}}
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old();
+    });
+  });
+  // Questions: open the one named in the address, and open or close all
+  function openHash(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+  openHash();window.addEventListener('hashchange',openHash);
+  // Numbers, menu, progress
+  var nav=document.getElementById('nav'),list,n=(+document.getElementById('main').dataset.first||1)-1,steps=[];
+  $('.part[data-part],.step[data-title]').forEach(function(s){
+    if(s.dataset.part){var h=document.createElement('h2');h.textContent=s.dataset.part;list=document.createElement('ol');nav.appendChild(h);nav.appendChild(list);return}
+    n++;var i=n;s.id='module-'+i;
+    var h3=document.createElement('h3');h3.innerHTML='<span class="n">Module '+i+'</span><span></span>';h3.lastChild.textContent=s.dataset.title;s.insertBefore(h3,s.firstChild);
+    var li=document.createElement('li'),a=document.createElement('a');a.href='#module-'+i;a.innerHTML='<span class="n">'+i+'</span><span></span>';a.lastChild.textContent=s.dataset.title;li.appendChild(a);list.appendChild(li);
+    var l=document.createElement('label');l.className='tick';l.innerHTML='<input type="checkbox"><span>This module works</span>';s.appendChild(l);
+    var c=l.firstChild;c.checked=load('m'+i)==='1';c.addEventListener('change',function(){save('m'+i,c.checked?'1':'0');show()});
+    steps.push([c,li,a,i]);
+  });
+  function show(){var d=0;steps.forEach(function(x){var on=x[0].checked;if(on)d++;x[1].className=on?'done':'';x[2].querySelector('.n').textContent=on?'✓':x[3]});document.getElementById('count').textContent=d+' of '+steps.length+' modules done'}
+  show();
+})();
+</script>
+</body>
+</html>
