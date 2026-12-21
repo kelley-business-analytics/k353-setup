@@ -9,7 +9,7 @@
 :root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--soft:#f0efec;--line:#dddbd5;--ink:#191919;--ink2:#5c5c5c;--accent:#900;--link:#8a0000;--focus:#257de0;--ok:#1d5c2a;--okbg:#e3f0e5;--warnbg:#fff4cc;--term:#1f2328;--termink:#f0f0f0;--termdim:#a9b1ba;--sayline:#900;--termline:#8c959f}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101010;--card:#232527;--soft:#313338;--line:#4b4e54;--sayline:#ff8a8a;--termline:#8b949e;--ink:#efefef;--ink2:#b0b0b0;--accent:#8f1d21;--link:#ff9d9d;--focus:#6cb0ff;--ok:#a6e0b1;--okbg:#1f3524;--warnbg:#3a3216;--term:#0b0d10}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--link)}
@@ -23,10 +23,10 @@ header.top .name{font-weight:650}
 header.top .count{font-size:14px}
 .os{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px}
 .os div{display:flex;border:1px solid #fff;border-radius:8px;overflow:hidden}
-.os button{font:inherit;font-weight:650;padding:7px 16px;border:0;background:transparent;color:#fff;cursor:pointer}
+.os button{font:inherit;font-weight:650;line-height:20px;padding:4px 14px;border:0;background:transparent;color:#fff;cursor:pointer}
 .os button[aria-pressed=true]{background:#fff;color:#7a0000}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px}
-nav{position:sticky;top:130px;align-self:start;max-height:calc(100vh - 146px);overflow:auto;font-size:15px}
+nav{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 128px);overflow:auto;font-size:15px}
 nav h2{font-size:14px;margin:18px 0 4px;color:var(--ink2);font-weight:600}
 nav h2:first-child{margin-top:0}
 nav ol{list-style:none;margin:0;padding:0}
@@ -70,7 +70,7 @@ th,td{border:1px solid var(--line);padding:7px 14px;text-align:left}th{backgroun
 .addr input{font:inherit;padding:8px 12px;border:1px solid var(--ink2);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
 html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:900px){.wrap{display:block;padding-top:20px}nav{display:none}h1{font-size:28px}.step{padding:18px 16px}.os{margin-left:0}html{scroll-padding-top:156px}}
+@media (max-width:900px){.wrap{display:block;padding-top:20px}nav{display:none}h1{font-size:28px}.step{padding:18px 16px}@media (max-width:640px){.os{margin-left:0;padding:4px 0 8px}}html{scroll-padding-top:150px}}
 @media print{header.top,nav,.tick,.cmd button{display:none}.wrap{display:block}.step{break-inside:avoid}}
 .kind{font-size:13px;font-weight:650;color:var(--ink2);margin:10px 0 -6px}
 .auto td:first-child{font-weight:650}
@@ -92,7 +92,7 @@ html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .scroll::-webkit-scrollbar-track,.tall pre::-webkit-scrollbar-track{background:var(--soft);border-radius:8px}
 .scroll::-webkit-scrollbar-thumb,.tall pre::-webkit-scrollbar-thumb{background:var(--termline);border-radius:8px;border:2px solid var(--soft)}
 @media print{.scroll,.tall pre{max-height:none;overflow:visible}}
-.pages{background:rgba(0,0,0,.24)}.pages>div{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:28px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;white-space:nowrap}.pages a:hover{border-bottom-color:rgba(255,255,255,.5)}.pages a[aria-current]{border-bottom-color:#fff}
+.bar{background:rgba(0,0,0,.24)}.row{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}.pages{display:flex;gap:28px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:12px 0 9px;border-bottom:3px solid transparent;white-space:nowrap}.pages a:hover{border-bottom-color:rgba(255,255,255,.5)}.pages a[aria-current]{border-bottom-color:#fff}
 .next{display:inline-block;margin:6px 0 0;background:var(--accent);color:#fff;font-weight:650;text-decoration:none;border-radius:8px;padding:12px 20px}.next:hover{text-decoration:underline}
 .faq h3.qg{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link);margin:26px 0 2px}
 .faq h3.qg:first-child{margin-top:0}
@@ -115,10 +115,11 @@ details.qa .a p{margin:0 0 6px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the modules</a>
-<header class="top"><div class="pages" role="navigation" aria-label="The three pages"><div><a href="index.html?v=202612211405">1. Set up</a><a href="test.html?v=202612211405" aria-current="page">2. Test</a><a href="help.html?v=202612211405">3. Help and rules</a></div></div><div class="in">
+<header class="top"><div class="bar"><div class="row"><div class="pages" role="navigation" aria-label="The three pages"><a href="index.html?v=202612211413">1. Set up</a><a href="test.html?v=202612211413" aria-current="page">2. Test</a><a href="help.html?v=202612211413">3. Help and rules</a></div>
+  <div class="os" role="group" aria-label="Choose your computer"><span>My computer:</span><div><button type="button" data-set="mac" aria-pressed="false">Mac</button><button type="button" data-set="win" aria-pressed="false">Windows</button></div></div></div></div>
+<div class="in">
   <span class="name">Test the course agent</span>
   <span class="count" id="count" aria-live="polite"></span>
-  <div class="os" role="group" aria-label="Choose your computer"><span>My computer:</span><div><button type="button" data-set="mac" aria-pressed="false">Mac</button><button type="button" data-set="win" aria-pressed="false">Windows</button></div></div>
 </div></header>
 
 <div class="wrap">
@@ -127,7 +128,7 @@ details.qa .a p{margin:0 0 6px}
 
 <h1>Test the course agent</h1>
 <p class="lead">Your agent builds a small web page, puts it online, and changes it. You only talk to the agent.</p>
-<div class="need"><h2>Before you start</h2><ul><li><strong>Finish</strong> <a href="index.html?v=202612211405">the set-up page</a> first, modules 1 to 4.</li><li><strong>Check</strong> the switch at the top: <em class="mac">it is set to Mac</em><em class="win">it is set to Windows</em>.</li><li><strong>Open</strong> a new terminal, <strong>type</strong> <code>K353_codex</code>, and <strong>press</strong> <em>Enter</em>.</li><li>The red boxes are what you say to your agent: <strong>click</strong> <em>Copy</em>, <strong>paste</strong>, and <strong>press</strong> <em>Enter</em>.</li><li>Stuck? See <a href="help.html?v=202612211405#help" target="_blank">Questions and fixes</a>. It opens in a new tab.</li></ul></div>
+<div class="need"><h2>Before you start</h2><ul><li><strong>Finish</strong> <a href="index.html?v=202612211413">the set-up page</a> first, modules 1 to 4.</li><li><strong>Check</strong> the switch at the top: <em class="mac">it is set to Mac</em><em class="win">it is set to Windows</em>.</li><li><strong>Open</strong> a new terminal, <strong>type</strong> <code>K353_codex</code>, and <strong>press</strong> <em>Enter</em>.</li><li>The red boxes are what you say to your agent: <strong>click</strong> <em>Copy</em>, <strong>paste</strong>, and <strong>press</strong> <em>Enter</em>.</li><li>Stuck? See <a href="help.html?v=202612211413#help" target="_blank">Questions and fixes</a>. It opens in a new tab.</li></ul></div>
 <section id="part-3" data-part="Part 3. Test your agent" class="part" hidden></section>
 <section class="step" id="module-5" data-title="Build your first web page">
 <p><strong>Use</strong> the window where your agent is open. If it is closed, <strong>open</strong> a new terminal and <strong>type</strong> <code>K353_codex</code>.</p>
@@ -142,7 +143,7 @@ details.qa .a p{margin:0 0 6px}
 <p>So far, your page is only on your laptop. To launch it means to publish it: your agent puts it online with GitHub, so that other people can open it and use it.</p>
 <p><strong>Use</strong> the window where your agent is open. If it is closed, <strong>open</strong> a new terminal and <strong>type</strong> <code>K353_codex</code>.</p>
 <ol>
-<li><strong>Say</strong> this to your agent. Then, on your phone, <strong>open</strong> the address that it gives you.<div class="say" data-cmd="Put my-first-page online as a public GitHub Pages site. Use the gh tool, not git. Then give me its address."></div><ul><li>If the agent asks whether it may make the files public, <strong>answer</strong> <code>yes</code>. Anyone can open a public page.</li><li>If your agent says that my-first-page already exists on GitHub, <strong>tell</strong> it to use that one and replace its files.</li><li>If the agent refuses, see <a href="help.html?v=202612211405#q-refused" target="_blank">My agent refuses a GitHub task</a>.</li><li>If the page shows 404, <strong>wait</strong> 10 minutes and <strong>reload</strong> it. If it still does, see <a href="help.html?v=202612211405#q-404" target="_blank">My page shows &ldquo;404&rdquo;</a>.</li></ul></li>
+<li><strong>Say</strong> this to your agent. Then, on your phone, <strong>open</strong> the address that it gives you.<div class="say" data-cmd="Put my-first-page online as a public GitHub Pages site. Use the gh tool, not git. Then give me its address."></div><ul><li>If the agent asks whether it may make the files public, <strong>answer</strong> <code>yes</code>. Anyone can open a public page.</li><li>If your agent says that my-first-page already exists on GitHub, <strong>tell</strong> it to use that one and replace its files.</li><li>If the agent refuses, see <a href="help.html?v=202612211413#q-refused" target="_blank">My agent refuses a GitHub task</a>.</li><li>If the page shows 404, <strong>wait</strong> 10 minutes and <strong>reload</strong> it. If it still does, see <a href="help.html?v=202612211413#q-404" target="_blank">My page shows &ldquo;404&rdquo;</a>.</li></ul></li>
 <li><strong>Ask</strong> your agent to change the page. Then <strong>reload</strong> the page on your laptop and <strong>check</strong> that the new line is there. Your phone still shows the old page.<div class="say" data-cmd="Add a line under the title of my-first-page: Prices are in US dollars, before taxes. Change nothing else."></div></li>
 <li><strong>Ask</strong> your agent to publish the change. Then <strong>reload</strong> your page online (for example, on your phone). The new line can take a few minutes to appear.<div class="say" data-cmd="Update my-first-page online."></div><ul><li>If the agent asks whether it may publish the change, <strong>answer</strong> <code>yes</code>.</li></ul></li>
 </ol>
