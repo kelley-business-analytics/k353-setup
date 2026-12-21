@@ -17,7 +17,6 @@ a{color:var(--link)}
 code,pre,.term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:20}
-.draft{background:#f2a600;color:#191919;text-align:center;padding:6px 12px;font-weight:600;font-size:14px}
 header.top{position:sticky;top:0;z-index:10;background:var(--accent);color:#fff}
 header.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
 header.top .name{font-weight:650}
@@ -72,7 +71,7 @@ th,td{border:1px solid var(--line);padding:7px 14px;text-align:left}th{backgroun
 html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.wrap{display:block;padding-top:20px}nav{display:none}h1{font-size:28px}.step{padding:18px 16px}.os{margin-left:0}html{scroll-padding-top:156px}}
-@media print{header.top,nav,.tick,.cmd button,.draft{display:none}.wrap{display:block}.step{break-inside:avoid}}
+@media print{header.top,nav,.tick,.cmd button{display:none}.wrap{display:block}.step{break-inside:avoid}}
 .kind{font-size:13px;font-weight:650;color:var(--ink2);margin:10px 0 -6px}
 .auto td:first-child{font-weight:650}
 @media (max-width:520px){th,td{padding:6px 7px;font-size:15px}.step ol,.step ul{padding-left:20px}}
@@ -93,7 +92,7 @@ html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .scroll::-webkit-scrollbar-track,.tall pre::-webkit-scrollbar-track{background:var(--soft);border-radius:8px}
 .scroll::-webkit-scrollbar-thumb,.tall pre::-webkit-scrollbar-thumb{background:var(--termline);border-radius:8px;border:2px solid var(--soft)}
 @media print{.scroll,.tall pre{max-height:none;overflow:visible}}
-.pages{border-bottom:1px solid rgba(255,255,255,.28)}.pages>div{max-width:1120px;margin:0 auto;padding:6px 20px;display:flex;gap:4px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}.pages a:first-child{margin-left:-12px}.pages a:hover{background:rgba(255,255,255,.14)}.pages a[aria-current]{background:#fff;color:#7a0000}
+.pages{background:rgba(0,0,0,.24)}.pages>div{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:28px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;white-space:nowrap}.pages a:hover{border-bottom-color:rgba(255,255,255,.5)}.pages a[aria-current]{border-bottom-color:#fff}
 .next{display:inline-block;margin:6px 0 0;background:var(--accent);color:#fff;font-weight:650;text-decoration:none;border-radius:8px;padding:12px 20px}.next:hover{text-decoration:underline}
 .faq h3.qg{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link);margin:26px 0 2px}
 .faq h3.qg:first-child{margin-top:0}
@@ -116,8 +115,7 @@ details.qa .a p{margin:0 0 6px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the modules</a>
-<div class="draft" id="draft">Draft of December 21, 2026, 1:29 PM, for the instructor's review. Not yet for students.</div>
-<header class="top"><div class="pages" role="navigation" aria-label="The three pages"><div><a href="index.html">1. Set up</a><a href="test.html" aria-current="page">2. Test</a><a href="help.html">3. Help and rules</a></div></div><div class="in">
+<header class="top"><div class="pages" role="navigation" aria-label="The three pages"><div><a href="index.html?v=202612211335">1. Set up</a><a href="test.html?v=202612211335" aria-current="page">2. Test</a><a href="help.html?v=202612211335">3. Help and rules</a></div></div><div class="in">
   <span class="name">Test the course agent</span>
   <span class="count" id="count" aria-live="polite"></span>
   <div class="os" role="group" aria-label="Choose your computer"><span>My computer:</span><div><button type="button" data-set="mac" aria-pressed="false">Mac</button><button type="button" data-set="win" aria-pressed="false">Windows</button></div></div>
@@ -129,7 +127,7 @@ details.qa .a p{margin:0 0 6px}
 
 <h1>Test the course agent</h1>
 <p class="lead">Your agent builds a small web page, puts it online, and changes it. You only talk to the agent.</p>
-<div class="need"><h2>Before you start</h2><ul><li>Finish <a href="index.html">the set-up page</a> first, modules 1 to 4.</li><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li>Open a new terminal, type <code>K353_codex</code>, and press Enter.</li><li>The red boxes are what you say to your agent: <strong>click Copy</strong>, <strong>paste</strong>, and <strong>press Enter</strong>.</li><li>Stuck? See <a href="help.html#help" target="_blank">Questions and fixes</a>. It opens in a new tab.</li></ul></div>
+<div class="need"><h2>Before you start</h2><ul><li>Finish <a href="index.html?v=202612211335">the set-up page</a> first, modules 1 to 4.</li><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li>Open a new terminal, type <code>K353_codex</code>, and press Enter.</li><li>The red boxes are what you say to your agent: <strong>click Copy</strong>, <strong>paste</strong>, and <strong>press Enter</strong>.</li><li>Stuck? See <a href="help.html?v=202612211335#help" target="_blank">Questions and fixes</a>. It opens in a new tab.</li></ul></div>
 <section id="part-3" data-part="Part 3. Test your agent" class="part" hidden></section>
 <section class="step" id="module-5" data-title="Build your first web page">
 <p>Use the window where your agent is open. If it is closed, open a new terminal and type <code>K353_codex</code>.</p>
@@ -144,7 +142,7 @@ details.qa .a p{margin:0 0 6px}
 <p>So far, your page is only on your laptop. To launch it means to publish it: your agent puts it online with GitHub, so that other people can open it and use it.</p>
 <p>Use the window where your agent is open. If it is closed, open a new terminal and type <code>K353_codex</code>.</p>
 <ol>
-<li>Say this to your agent. Then open the address that it gives you, for example on your phone.<div class="say" data-cmd="Put my-first-page online as a public GitHub Pages site. Use the gh tool, not git. Then give me its address."></div><ul><li>If the agent asks whether it may make the files public, answer <code>yes</code>. Anyone can open a public page.</li><li>If your agent says that my-first-page already exists on GitHub, tell it to use that one and replace its files.</li><li>If the agent refuses, see <a href="help.html#q-refused" target="_blank">My agent refuses a GitHub task</a>.</li><li>If the page shows 404, wait 10 minutes and reload it. If it still does, see <a href="help.html#q-404" target="_blank">My page shows &ldquo;404&rdquo;</a>.</li></ul></li>
+<li>Say this to your agent. Then open the address that it gives you, for example on your phone.<div class="say" data-cmd="Put my-first-page online as a public GitHub Pages site. Use the gh tool, not git. Then give me its address."></div><ul><li>If the agent asks whether it may make the files public, answer <code>yes</code>. Anyone can open a public page.</li><li>If your agent says that my-first-page already exists on GitHub, tell it to use that one and replace its files.</li><li>If the agent refuses, see <a href="help.html?v=202612211335#q-refused" target="_blank">My agent refuses a GitHub task</a>.</li><li>If the page shows 404, wait 10 minutes and reload it. If it still does, see <a href="help.html?v=202612211335#q-404" target="_blank">My page shows &ldquo;404&rdquo;</a>.</li></ul></li>
 <li>Ask your agent to change the page. Then reload the page on your laptop and check that the new line is there.<div class="say" data-cmd="Add a line under the title of my-first-page: Prices are in US dollars, before taxes. Change nothing else."></div></li>
 <li>Ask your agent to publish the change. Then reload your page online: the new line can take a few minutes.<div class="say" data-cmd="Update my-first-page online."></div><ul><li>If the agent asks whether it may publish the change, answer <code>yes</code>.</li></ul></li>
 </ol>

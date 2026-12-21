@@ -17,7 +17,6 @@ a{color:var(--link)}
 code,pre,.term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px 12px;z-index:20}
-.draft{background:#f2a600;color:#191919;text-align:center;padding:6px 12px;font-weight:600;font-size:14px}
 header.top{position:sticky;top:0;z-index:10;background:var(--accent);color:#fff}
 header.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
 header.top .name{font-weight:650}
@@ -72,7 +71,7 @@ th,td{border:1px solid var(--line);padding:7px 14px;text-align:left}th{backgroun
 html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.wrap{display:block;padding-top:20px}nav{display:none}h1{font-size:28px}.step{padding:18px 16px}.os{margin-left:0}html{scroll-padding-top:156px}}
-@media print{header.top,nav,.tick,.cmd button,.draft{display:none}.wrap{display:block}.step{break-inside:avoid}}
+@media print{header.top,nav,.tick,.cmd button{display:none}.wrap{display:block}.step{break-inside:avoid}}
 .kind{font-size:13px;font-weight:650;color:var(--ink2);margin:10px 0 -6px}
 .auto td:first-child{font-weight:650}
 @media (max-width:520px){th,td{padding:6px 7px;font-size:15px}.step ol,.step ul{padding-left:20px}}
@@ -93,7 +92,7 @@ html[data-os=mac] .win,html[data-os=win] .mac{display:none!important}
 .scroll::-webkit-scrollbar-track,.tall pre::-webkit-scrollbar-track{background:var(--soft);border-radius:8px}
 .scroll::-webkit-scrollbar-thumb,.tall pre::-webkit-scrollbar-thumb{background:var(--termline);border-radius:8px;border:2px solid var(--soft)}
 @media print{.scroll,.tall pre{max-height:none;overflow:visible}}
-.pages{border-bottom:1px solid rgba(255,255,255,.28)}.pages>div{max-width:1120px;margin:0 auto;padding:6px 20px;display:flex;gap:4px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}.pages a:first-child{margin-left:-12px}.pages a:hover{background:rgba(255,255,255,.14)}.pages a[aria-current]{background:#fff;color:#7a0000}
+.pages{background:rgba(0,0,0,.24)}.pages>div{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:28px;font-size:15px;font-weight:600;line-height:20px}.pages a{color:#fff;text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;white-space:nowrap}.pages a:hover{border-bottom-color:rgba(255,255,255,.5)}.pages a[aria-current]{border-bottom-color:#fff}
 .next{display:inline-block;margin:6px 0 0;background:var(--accent);color:#fff;font-weight:650;text-decoration:none;border-radius:8px;padding:12px 20px}.next:hover{text-decoration:underline}
 .faq h3.qg{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--link);margin:26px 0 2px}
 .faq h3.qg:first-child{margin-top:0}
@@ -116,8 +115,7 @@ details.qa .a p{margin:0 0 6px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="draft" id="draft">Draft of December 21, 2026, 1:29 PM, for the instructor's review. Not yet for students.</div>
-<header class="top"><div class="pages" role="navigation" aria-label="The three pages"><div><a href="index.html">1. Set up</a><a href="test.html">2. Test</a><a href="help.html" aria-current="page">3. Help and rules</a></div></div><div class="in">
+<header class="top"><div class="pages" role="navigation" aria-label="The three pages"><div><a href="index.html?v=202612211335">1. Set up</a><a href="test.html?v=202612211335">2. Test</a><a href="help.html?v=202612211335" aria-current="page">3. Help and rules</a></div></div><div class="in">
   <span class="name">Help and rules</span>
   <span class="count" id="count" aria-live="polite"></span>
   <div class="os" role="group" aria-label="Choose your computer"><span>My computer:</span><div><button type="button" data-set="mac" aria-pressed="false">Mac</button><button type="button" data-set="win" aria-pressed="false">Windows</button></div></div>
@@ -131,19 +129,19 @@ details.qa .a p{margin:0 0 6px}
 <p class="lead">Look here when something goes wrong, and read the rules before you use your agent.</p>
 <div class="need"><ul><li>Check the switch at the top: <strong class="mac">it is set to Mac</strong><strong class="win">it is set to Windows</strong>.</li><li><strong>Gray boxes</strong> go in the terminal. <strong>Red boxes</strong> are what you say to Codex or your agent.</li></ul></div>
 <section class="part" id="auto"><h2>What the agent may do by itself</h2></section><section class="step"><p>Never switch your agent to <strong>Full Access</strong> with <code>/permissions</code>. It could then change any file on your laptop without a check.</p><table class="auto"><tr><td>Does without asking</td><td>Reads, writes, and runs R code inside K353.</td></tr><tr><td>Asks you first</td><td>Before it deletes or replaces your files, installs a program, or puts anything online.</td></tr><tr><td>Outside K353</td><td>It changes files only after a check. It can read them, so ask it only about your K353 folder.</td></tr></table></section>
-<section class="part" id="help"><h2>Questions and fixes</h2><p>Click a question to see the steps.</p></section><section class="step faq"><h3 class="qg">Your agent</h3><details class="qa" id="q-resume"><summary>I stopped halfway, or I closed the window.</summary><div class="a"><p>Your files are still there, but a new window does not remember the earlier chat.</p><ul><li>If the window is still open, type <code>Continue</code> and press Enter.</li><li>If you were in <a href="index.html#module-2">module 2</a>, do step 2 again and go on from there.</li><li>If you were in <a href="index.html#module-3">module 3</a>, start <a href="index.html#module-3">module 3</a> again.</li><li>If you were in modules 4 to 6, open a new terminal, type <code>K353_codex</code>, and do the same step again. In <a href="index.html#module-4">module 4</a>, go back to step 2.<span class="mac"> If an old window comes up, press <strong>Cmd + N</strong>.</span></li></ul></div></details>
-<details class="qa" id="q-window"><summary>I pasted something in the wrong window.</summary><div class="a"><ul><li>If you pasted a gray box into Codex or your agent, press <code>Esc</code>, type <code>/quit</code>, and press Enter. Then paste it again.</li><li>If you pasted a red box into the terminal, press <strong>Ctrl + C</strong>. Start Codex (<a href="index.html#module-2">module 2, step 2</a>) or your agent (type <code>K353_codex</code>). Then paste it again.</li></ul></div></details>
+<section class="part" id="help"><h2>Questions and fixes</h2><p>Click a question to see the steps.</p></section><section class="step faq"><h3 class="qg">Your agent</h3><details class="qa" id="q-resume"><summary>I stopped halfway, or I closed the window.</summary><div class="a"><p>Your files are still there, but a new window does not remember the earlier chat.</p><ul><li>If the window is still open, type <code>Continue</code> and press Enter.</li><li>If you were in <a href="index.html?v=202612211335#module-2">module 2</a>, do step 2 again and go on from there.</li><li>If you were in <a href="index.html?v=202612211335#module-3">module 3</a>, start <a href="index.html?v=202612211335#module-3">module 3</a> again.</li><li>If you were in modules 4 to 6, open a new terminal, type <code>K353_codex</code>, and do the same step again. In <a href="index.html?v=202612211335#module-4">module 4</a>, go back to step 2.<span class="mac"> If an old window comes up, press <strong>Cmd + N</strong>.</span></li></ul></div></details>
+<details class="qa" id="q-window"><summary>I pasted something in the wrong window.</summary><div class="a"><ul><li>If you pasted a gray box into Codex or your agent, press <code>Esc</code>, type <code>/quit</code>, and press Enter. Then paste it again.</li><li>If you pasted a red box into the terminal, press <strong>Ctrl + C</strong>. Start Codex (<a href="index.html?v=202612211335#module-2">module 2, step 2</a>) or your agent (type <code>K353_codex</code>). Then paste it again.</li></ul></div></details>
 <details class="qa" id="q-stopped"><summary>Codex stopped before it finished building my agent.</summary><div class="a"><ol>
 <li>Read what Codex says. If it asks a question, answer it.</li>
 <li>Say this to Codex:<div class="say" data-cmd="Finish AGENTS.md with all the parts I described. Then show me what it says."></div><ul><li>If Codex asks for your permission, read the request, then choose <strong>Yes</strong>.</li></ul></li>
-<li>When Codex shows you <code>AGENTS.md</code>, go on with <a href="index.html#module-3">module 3, step 2</a>.</li>
+<li>When Codex shows you <code>AGENTS.md</code>, go on with <a href="index.html?v=202612211335#module-3">module 3, step 2</a>.</li>
 </ol></div></details>
 <details class="qa" id="q-remove"><summary>How do I remove my agent and start over?</summary><div class="a"><p>This removes the command and the instructions. Your course files in K353 stay.</p><ol>
 <li>Type <code>/quit</code> in every Codex or agent window. Then open a new terminal.<span class="mac"> If an old window comes up, press <strong>Cmd + N</strong>.</span></li>
 <li>Delete the <code>K353_codex</code> command. Paste this line and press Enter:<div class="mac" data-cmd="rm &quot;$(command -v K353_codex)&quot;"></div><div class="win" data-cmd="(Get-Command K353_codex -All).Source | Remove-Item"></div></li>
 <li>Delete <code>AGENTS.md</code>, the instructions. Paste this line and press Enter:<div class="mac" data-cmd="rm ~/Desktop/K353/AGENTS.md"></div><div class="win" data-cmd="Remove-Item &quot;$([Environment]::GetFolderPath(&#x27;Desktop&#x27;))\K353\AGENTS.md&quot;"></div><ul><li>If either line shows an error, go on to the next step.</li></ul></li>
 <li>Check that the agent is gone. Open a new terminal and type this. It should say that <code>K353_codex</code> is <span class="mac">not found</span><span class="win">not recognized</span>:<div data-cmd="K353_codex"></div><ul><li>If your agent still starts, type <code>/quit</code> and do step 2 again. A laptop can have more than one copy of the command.</li></ul></li>
-</ol><div class="note"><p>To build a new agent, go to <a href="index.html#module-3">module 3</a>.</p></div></div></details>
+</ol><div class="note"><p>To build a new agent, go to <a href="index.html?v=202612211335#module-3">module 3</a>.</p></div></div></details>
 <details class="qa" id="q-review"><summary>How do I review the data analysis behind something my agent built?</summary><div class="a"><p>Ask for the analysis in R. Then you can read the script and run it yourself.</p><ol>
 <li>Open a new terminal and start your agent:<div data-cmd="K353_codex"></div></li>
 <li>When you ask for something that uses data, add this to your request:<div class="say" data-cmd="Do the data analysis in R, and save the R script in this folder, so that I can review it."></div></li>
@@ -160,10 +158,10 @@ details.qa .a p{margin:0 0 6px}
 <details class="qa" id="q-notfound"><summary><code>codex</code> or <code>K353_codex</code> does not start.</summary><div class="a"><p>The terminal says, for example, &ldquo;not recognized&rdquo;, &ldquo;not found&rdquo;, or &ldquo;running scripts is disabled&rdquo;.</p><ol>
 <li>Close every terminal window, open a new one, and type the command again. Often this is enough.</li>
 </ol><p><strong>If <code>codex</code> still does not start:</strong></p><ol>
-<li>Do <a href="index.html#module-2">module 2, step 1</a> again. It installs Codex.</li>
-<li>Restart your laptop, then do <a href="index.html#module-2">module 2, step 2</a>.</li>
+<li>Do <a href="index.html?v=202612211335#module-2">module 2, step 1</a> again. It installs Codex.</li>
+<li>Restart your laptop, then do <a href="index.html?v=202612211335#module-2">module 2, step 2</a>.</li>
 </ol><p><strong>If <code>K353_codex</code> still does not start:</strong></p><ol>
-<li>Do <a href="index.html#module-3">module 3, step 3</a> again. It makes the command. Then type <code>K353_codex</code>.</li>
+<li>Do <a href="index.html?v=202612211335#module-3">module 3, step 3</a> again. It makes the command. Then type <code>K353_codex</code>.</li>
 <li>If it still does not start, start Codex in your K353 folder:<div class="mac" data-cmd="cd ~/Desktop/K353; codex"></div><div class="win" data-cmd="cd &quot;$([Environment]::GetFolderPath(&#x27;Desktop&#x27;))\K353&quot;; codex"></div></li>
 <li>Say this to Codex, and paste the error message after it:<div class="say" data-cmd="When I type K353_codex in a new terminal window, it does not start. Find out why, fix it, and test it. The command must be in a folder on my PATH, not in this folder. On Windows, make it a .cmd file, not a .ps1 file. Ask for my approval when you need it. The error message is:"></div><ul><li>If Codex asks for your permission, read the request, then choose <strong>Yes</strong>.</li></ul></li>
 <li>Type <code>/quit</code>, open a new terminal, and try again:<div data-cmd="K353_codex"></div></li>
@@ -189,7 +187,7 @@ details.qa .a p{margin:0 0 6px}
 <li>Say this to your agent:<div class="say" data-cmd="Sign this computer in to GitHub again with gh, with the repo permission. If it is signed in to another GitHub account, sign that account out first. Run the sign-in with permission to save it outside the K353 folder. Do not use my browser yourself: show me the link and the code, then wait until I tell you that I approved."></div><ul><li>If your agent asks for your permission, read the request, then choose <strong>Yes</strong>.</li></ul></li>
 <li>Open the link, type the code, and click <strong>Continue</strong>. Check that the page shows your username, then click <strong>Authorize github</strong>. Tell your agent:<div class="say" data-cmd="I approved it."></div></li>
 <li>Ask your agent to check the connection again:<div class="say" data-cmd="Check my GitHub connection with gh auth status. Show me what it printed, then tell me which GitHub account I am signed in to and whether you can create repositories with it."></div><ul><li>It should say <strong>Logged in</strong> with your username, and <strong>Token scopes</strong> should include <code>'repo'</code>.</li></ul></li>
-</ol><div class="note"><p>If the check still fails, restart your laptop and do these steps once more. You can do <a href="test.html#module-5">module 5</a> in the meantime: only <a href="test.html#module-6">module 6</a> needs GitHub.</p></div></div></details>
+</ol><div class="note"><p>If the check still fails, restart your laptop and do these steps once more. You can do <a href="test.html?v=202612211335#module-5">module 5</a> in the meantime: only <a href="test.html?v=202612211335#module-6">module 6</a> needs GitHub.</p></div></div></details>
 <details class="qa" id="q-404"><summary>My page shows &ldquo;404&rdquo;.</summary><div class="a"><p>A new page can take 10 minutes to appear. Wait 10 minutes, then reload it. If it still shows 404, say this to your agent:</p><div class="say" data-cmd="My page shows 404. Find out why and fix it."></div></div></details>
 <details class="qa" id="q-refused"><summary>My agent refuses a GitHub task.</summary><div class="a"><p>Tasks that put files online are checked with extra care.</p><ol>
 <li>Read why it refused, and decide whether you still want the task done.</li>
